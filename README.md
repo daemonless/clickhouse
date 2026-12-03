@@ -18,13 +18,31 @@ ClickHouse is an open-source column-oriented database management system that all
 | **Source** | [https://clickhouse.com/](https://clickhouse.com/) |
 | **Website** | [https://clickhouse.com/](https://clickhouse.com/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `pkg` | Installed from the FreeBSD quarterly package repository. | Alternative build. |
-| `latest` / `pkg-latest` | Installed from the FreeBSD latest package repository. | Most users — recommended. |
+## First run
+
+Set `CLICKHOUSE_PASSWORD`. Without it the `default` user has no password and
+anyone who can reach port 8123 or 9000 has full access to the database.
+
+## Web UI
+
+The HTTP port serves a query console at `/play` and a metrics dashboard at
+`/dashboard`. Sign in there with user `default` and your `CLICKHOUSE_PASSWORD`.
+
+## Configuration
+
+`config.xml` and `users.xml` live inside the image. Put your own settings in
+files mounted under `/usr/local/etc/clickhouse-server/config.d/` and
+`/usr/local/etc/clickhouse-server/users.d/`; ClickHouse merges them on start.
+
+## Stopping
+
+ClickHouse on FreeBSD does not exit on its own after flushing storages, so
+the container gives the flush 30s after the stop signal, then kills the
+server. Keep `stop_grace_period` above that (60s here): plain `podman stop`
+waits only 10s.
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -115,6 +133,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **ClickHouse** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install clickhouse
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -164,29 +190,11 @@ Open `http://<server>:8123` from another machine (the server's own browser can't
 | `8123` | TCP | HTTP interface and web UI (/play) |
 | `9000` | TCP | Native TCP client |
 
-## First run
-
-Set `CLICKHOUSE_PASSWORD`. Without it the `default` user has no password and
-anyone who can reach port 8123 or 9000 has full access to the database.
-
-## Web UI
-
-The HTTP port serves a query console at `/play` and a metrics dashboard at
-`/dashboard`. Sign in there with user `default` and your `CLICKHOUSE_PASSWORD`.
-
-## Configuration
-
-`config.xml` and `users.xml` live inside the image. Put your own settings in
-files mounted under `/usr/local/etc/clickhouse-server/config.d/` and
-`/usr/local/etc/clickhouse-server/users.d/`; ClickHouse merges them on start.
-
-## Stopping
-
-ClickHouse on FreeBSD does not exit on its own after flushing storages, so
-the container gives the flush 30s after the stop signal, then kills the
-server. Keep `stop_grace_period` above that (60s here): plain `podman stop`
-waits only 10s.
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `pkg` | Installed from the FreeBSD quarterly package repository. | Alternative build. |
+| `latest` / `pkg-latest` | Installed from the FreeBSD latest package repository. | Most users — recommended. |
 
 **Architectures:** amd64, aarch64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
