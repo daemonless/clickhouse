@@ -196,7 +196,7 @@ Open `http://<server>:8123` from another machine (the server's own browser can't
 | `pkg` | Installed from the FreeBSD quarterly package repository. | Alternative build. |
 | `latest` / `pkg-latest` | Installed from the FreeBSD latest package repository. | Most users — recommended. |
 
-**Architectures:** amd64, aarch64
+**Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
 **Base:** FreeBSD 15.1
 
