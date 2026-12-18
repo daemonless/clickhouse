@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T11:25:40Z",
+  "generated": "2026-12-18T15:32:02Z",
   "image": "clickhouse",
   "tags": {
     "pkg": {
@@ -723,9 +723,9 @@
       }
     },
     "pkg-latest": {
-      "app_version": "26.8.19.9",
+      "app_version": "26.8.20.9",
       "arch": "amd64",
-      "generated": "2026-12-15T15:10:19Z",
+      "generated": "2026-12-18T15:31:09Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -979,7 +979,7 @@
               "Apache-2.0"
             ],
             "name": "clickhouse",
-            "version": "26.8.19.9"
+            "version": "26.8.20.9"
           },
           {
             "licenses": [
@@ -1022,7 +1022,7 @@
               "MIT"
             ],
             "name": "libffi",
-            "version": "3.8.2"
+            "version": "3.8.3"
           },
           {
             "licenses": [
