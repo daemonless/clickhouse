@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T15:32:02Z",
+  "generated": "2026-12-21T09:15:42Z",
   "image": "clickhouse",
   "tags": {
     "pkg": {
@@ -723,9 +723,9 @@
       }
     },
     "pkg-latest": {
-      "app_version": "26.8.20.9",
+      "app_version": "26.8.21.10",
       "arch": "amd64",
-      "generated": "2026-12-18T15:31:09Z",
+      "generated": "2026-12-21T09:14:47Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -979,7 +979,7 @@
               "Apache-2.0"
             ],
             "name": "clickhouse",
-            "version": "26.8.20.9"
+            "version": "26.8.21.10"
           },
           {
             "licenses": [
